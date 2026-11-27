@@ -4,6 +4,7 @@ import { availableClues, caseAdjacency } from '../../engine/casefile';
 import { discover, unlockedSet, visitRoom, type CaseProgress } from '../../engine/progress';
 import type { CaseDef } from '../../engine/types';
 import { RoomArt } from '../components/Art';
+import { Tip } from '../components/Common';
 import { Icon } from '../components/Icons';
 import { navigate, toast, updateProgress } from '../store';
 
@@ -89,6 +90,9 @@ export function HotelTab({ c, p, room }: { c: CaseDef; p: CaseProgress; room?: s
   const totalFound = p.discovered.length;
   return (
     <section class="hotel-tab">
+      {c.number === 1 && totalFound < 3 && (
+        <Tip>Commencez par fouiller les pièces ouvertes. Un indice matériel ne ment jamais : c'est votre meilleure arme contre les menteurs.</Tip>
+      )}
       <div class="panel">
         <p class="lead">
           Touchez une pièce pour la fouiller. <span class="muted">{totalFound}/{c.clues.length} indices trouvés.</span>

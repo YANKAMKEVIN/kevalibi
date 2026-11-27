@@ -130,6 +130,16 @@ export function Sheet({
   );
 }
 
+/** Petit conseil de l'inspecteur, affiché pendant la première affaire. */
+export function Tip({ children }: { children: ComponentChildren }) {
+  return (
+    <aside class="tip" role="note">
+      <span class="tip-mark" aria-hidden="true">✦</span>
+      <p>{children}</p>
+    </aside>
+  );
+}
+
 export function Stars({ n, of = 3 }: { n: number; of?: number }) {
   return (
     <span class="stars" aria-label={`${n} étoile${n > 1 ? 's' : ''} sur ${of}`}>

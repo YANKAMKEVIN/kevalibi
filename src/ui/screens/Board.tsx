@@ -8,7 +8,7 @@ import {
 } from '../../engine/progress';
 import type { CaseDef, Constraint } from '../../engine/types';
 import { Portrait } from '../components/Art';
-import { Sheet } from '../components/Common';
+import { Sheet, Tip } from '../components/Common';
 import { Icon } from '../components/Icons';
 import { viewEvidence } from '../evidence';
 import { navigate, progressOf, toast, updateProgress } from '../store';
@@ -77,6 +77,9 @@ export function BoardTab({ c, p }: { c: CaseDef; p: CaseProgress }) {
 
   return (
     <section class="board-tab">
+      {c.number === 1 && p.checks === 0 && (
+        <Tip>Touchez une case pour y placer une pièce. Appuyez-vous d'abord sur les faits, les indices et les aveux ; les déclarations « à vérifier » peuvent mentir. Touchez un portrait pour filtrer les notes.</Tip>
+      )}
       <div class="panel board-panel">
         <p class="lead">
           Placez chaque suspect, heure par heure. Le crime : <strong>{ROOMS[c.murder.room]!.name}</strong>, <strong>{c.times[c.murder.time]}</strong>.

@@ -302,3 +302,19 @@
 .motives { display: grid; gap: 8px; }
 .motive { padding: 12px 14px; border: 1px solid rgb(138 106 47 / 0.4); background: rgb(255 255 255 / 0.4); color: var(--ink-900); font-size: 1.05rem; text-align: left; }
 .motive.on { border: 2px solid var(--burgundy-500); background: rgb(143 38 56 / 0.12); }
+
+/* ——— Conseils ——— */
+.tip {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  max-width: 760px;
+  margin: 0 auto 14px;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--gold-500);
+  background: linear-gradient(90deg, rgb(216 180 106 / 0.16), rgb(216 180 106 / 0.04));
+  animation: screen-in 0.5s var(--ease);
+}
+.board-tab .tip { grid-column: 1 / -1; max-width: none; margin: 0; }
+.tip-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold-500); color: var(--night-950); font-size: 0.8rem; }
+.tip p { margin: 0; font-size: 1rem; }

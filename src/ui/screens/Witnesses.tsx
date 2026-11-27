@@ -5,7 +5,7 @@ import { availableChats, availableStatements, statementText } from '../../engine
 import { contest, meet, presentableEvidence, readChat, unlockedSet, type CaseProgress } from '../../engine/progress';
 import type { CaseDef, Statement } from '../../engine/types';
 import { Portrait } from '../components/Art';
-import { Sheet } from '../components/Common';
+import { Sheet, Tip } from '../components/Common';
 import { Icon } from '../components/Icons';
 import { viewEvidence } from '../evidence';
 import { getState, navigate, progressOf, toast, updateProgress } from '../store';
@@ -14,7 +14,11 @@ export function WitnessesTab({ c, p, suspect }: { c: CaseDef; p: CaseProgress; s
   if (suspect) return <Interrogation c={c} p={p} who={suspect} />;
   return (
     <section class="witnesses">
-      <p class="lead panel">Interrogez chaque suspect. Quand une déclaration contredit une preuve, contestez-la.</p>
+      {c.number === 1 && p.broken.length === 0 ? (
+        <Tip>Quelqu'un ment forcément. Écoutez chaque suspect, puis touchez « Contester » sous la déclaration suspecte et présentez la preuve qui la contredit : un indice, ou la déclaration d'un autre témoin.</Tip>
+      ) : (
+        <p class="lead panel">Interrogez chaque suspect. Quand une déclaration contredit une preuve, contestez-la.</p>
+      )}
       <div class="witness-grid">
         {c.suspects.map((s) => {
           const ch = CAST[s]!;
