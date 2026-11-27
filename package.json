@@ -1,0 +1,33 @@
+{
+  "name": "kevalibi",
+  "version": "1.0.0",
+  "description": "Kevalibi — reconstitue la nuit du crime, heure par heure.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.7",
+    "typescript": "5.6",
+    "vite": "^6.4.6",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/josefin-sans": "^5.3.0",
+    "@fontsource/limelight": "^5.3.0",
+    "preact": "^10.29.8"
+  },
+  "private": true,
+  "type": "module"
+}

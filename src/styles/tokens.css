@@ -1,0 +1,47 @@
+:root {
+  /* Palette : nuit alpine, laiton, ivoire, velours bordeaux */
+  --night-950: #070d17;
+  --night-900: #0b1524;
+  --night-800: #112036;
+  --night-700: #1a2f4b;
+  --teal-700: #16404a;
+  --gold-300: #ecd49a;
+  --gold-400: #d8b46a;
+  --gold-500: #c39a4c;
+  --gold-700: #8a6a2f;
+  --ivory-50: #fbf6ea;
+  --ivory-100: #f3ead6;
+  --ivory-200: #e6d8b8;
+  --ink-900: #1c1712;
+  --ink-700: #3d3428;
+  --ink-500: #6b5e4c;
+  --burgundy-600: #8f2638;
+  --burgundy-500: #b03448;
+  --green-600: #2f6b55;
+
+  --bg: var(--night-900);
+  --text: var(--ivory-100);
+  --muted: #a9b3c2;
+  --line: rgb(216 180 106 / 0.35);
+  --paper: var(--ivory-100);
+  --paper-text: var(--ink-900);
+
+  --font-display: 'Limelight', 'Didot', serif;
+  --font-serif: 'Cormorant Garamond', 'Garamond', Georgia, serif;
+  --font-ui: 'Josefin Sans', 'Futura', 'Avenir Next', system-ui, sans-serif;
+
+  --radius: 6px;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.3);
+  --gutter: 16px;
+  --tabbar-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.high-contrast {
+  --muted: #d6dde8;
+  --line: rgb(236 212 154 / 0.8);
+  --paper: #fffdf6;
+  --paper-text: #000;
+  --ink-500: #2a2218;
+}
