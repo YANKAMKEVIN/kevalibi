@@ -17,21 +17,18 @@ export const isNative = (): boolean => Capacitor.isNativePlatform();
 export function initNatif(): void {
   if (!isNative()) return;
   document.documentElement.classList.add('natif');
-  void CapApp.addListener('backButton', () => {
+  // Événements envoyés par MainActivity (voir pourquoi là-bas) : retour, arrière-plan, retour au premier plan.
+  document.addEventListener('kevretour', () => {
     const a = actionRetour(getState().route, !!document.querySelector('.sheet[role=dialog]'));
     console.info(`KEVALIBI retour : ${typeof a === 'string' ? a : a.screen}`);
     if (a === 'fermer') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     else if (a === 'quitter') void CapApp.exitApp();
     else navigate(a);
   });
-  const veille = (active: boolean) => {
-    audio.veille(active);
-    if (active) flushSave();
-  };
-  // « pause » arrive dès que l'activité passe derrière (bouton accueil, appel) ; appStateChange
-  // peut n'arriver qu'au retour dans l'appli.
-  void CapApp.addListener('pause', () => veille(true));
-  void CapApp.addListener('resume', () => veille(false));
-  void CapApp.addListener('appStateChange', ({ isActive }) => veille(!isActive));
+  document.addEventListener('kevpause', () => {
+    audio.veille(true);
+    flushSave();
+  });
+  document.addEventListener('kevreprise', () => audio.veille(false));
   console.info(`KEVALIBI natif prêt v${VERSION}`);
 }
