@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KEVALIBI</string>
+    <string name="title_activity_main">KEVALIBI</string>
+    <string name="package_name">dev.kevin.kevalibi</string>
+    <string name="custom_url_scheme">dev.kevin.kevalibi</string>
+</resources>
