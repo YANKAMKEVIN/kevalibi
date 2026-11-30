@@ -1,0 +1,15 @@
+{
+  "appId": "dev.kevin.kevalibi",
+  "appName": "KEVALIBI",
+  "webDir": "dist",
+  "backgroundColor": "#0b1524",
+  "loggingBehavior": "debug",
+  "android": {
+    "backgroundColor": "#0b1524",
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "disable", "hidden": true }
+  }
+}

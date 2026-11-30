@@ -1,0 +1,8 @@
+{
+  "$comment": "Kit mobile : source de l'icône = l'emblème Art déco du jeu (public/icon.svg rendu en grand dans mobile/source-icone.png), découpé à fond perdu. appId et nom : capacitor.config.json.",
+  "icon": {
+    "background": "mobile/source-icone.png",
+    "backgroundCrop": { "left": 48, "top": 48, "width": 928, "height": 928 },
+    "color": "#0b1524"
+  }
+}

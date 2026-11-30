@@ -42,3 +42,14 @@ Les illustrations sont peintes à partir des prompts de `art/prompts` (ADN commu
 
 ---
 Un jeu de la collection Kevin Creations.
+
+## Appli Android
+
+L'APK se télécharge depuis le téléphone : <https://github.com/yankamkevin/kevalibi/releases/latest/download/kevalibi.apk> (l'ouvrir, puis autoriser l'installation).
+
+- Plein écran, écran toujours allumé, icône et écran de démarrage tirés de l'emblème Art déco du jeu.
+- Bouton retour, calqué sur la flèche de chaque écran : un panneau ouvert se ferme d'abord ; une pièce ou un témoin ramène au plan ou à la liste ; l'enquête ramène aux affaires ; au titre, on quitte l'appli.
+- Quand l'appli passe derrière, le son se coupe et l'enquête est sauvegardée.
+- Tout est embarqué : l'appli marche hors ligne.
+
+La CI (`.github/workflows/android.yml`) construit l'APK, le fait jouer sur un émulateur Android (`e2e/android.mjs`) puis le publie dans les Releases à chaque fusion. Signature : secrets `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD`, créés par `bash mobile/creer-cle.sh`.

@@ -38,6 +38,13 @@ class AudioEngine {
     this.startPads();
   }
 
+  /** Appli passée derrière (bouton accueil, appel) : silence ; au retour, l'ambiance reprend. */
+  veille(active: boolean) {
+    if (!this.ctx) return;
+    if (active) void this.ctx.suspend();
+    else void this.ctx.resume();
+  }
+
   setVolumes(music: number, sfx: number) {
     this.musicVol = music;
     this.sfxVol = sfx;
