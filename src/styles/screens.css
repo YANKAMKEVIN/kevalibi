@@ -220,3 +220,22 @@
 }
 .stamp-static { font-size: 1rem; }
 @keyframes stamp { from { opacity: 0; transform: rotate(-8deg) scale(2.4); } }
+
+/* ——— Encoche, îlot et barre d'accueil (téléphone couché) ———
+   Le contenu reste dans la zone sûre, les fonds vont jusqu'aux bords. env() vaut 0 sur ordinateur. */
+.screen {
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.topbar {
+  margin-left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.title-content { padding-top: calc(40px + env(safe-area-inset-top, 0px)); }
+.tabbar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.reveal {
+  padding: calc(24px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px))
+    calc(24px + env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+}
