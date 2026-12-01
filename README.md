@@ -22,7 +22,8 @@ La troisième nuit ajoute une règle : les couloirs sont dans le noir, on ne pas
 - **Énigmes prouvées.** Chaque indice et chaque déclaration porte des contraintes formelles. Un solveur (`src/engine/solver.ts`) vérifie dans les tests que chaque affaire a **une seule** solution une fois les mensonges démontés, que chaque mensonge est réellement contredit par chacune des preuves qui le démontent, et que le coupable est bien seul avec la victime.
 - **Code typé et modulaire** : TypeScript strict, moteur pur (`src/engine`), données (`src/data`), sauvegarde (`src/save`), son procédural (`src/audio`), interface Preact (`src/ui`).
 - **Sauvegarde versionnée et robuste** : schéma v2 avec migration depuis v1, validation de chaque champ, copie de secours automatique si la sauvegarde principale est corrompue.
-- **Tests** : 67 tests unitaires (Vitest) + parcours complet des trois affaires joué par un robot sur ordinateur et sur mobile (Playwright).
+- **Tests** : 92 tests unitaires (Vitest) + parcours complet des trois affaires joué par un robot sur ordinateur et sur mobile (Playwright).
+- **Grille du top 10 mobile**, vérifiée à chaque PR (`e2e/grille.spec.ts`, `tests/palette.test.ts`) : accueil à un seul gros bouton posé à 75 % de la hauteur, deux écrans avant de jouer (titre, récit sur une page), main fantôme sur le lieu du crime puis sur le premier indice, premier indice trouvé en moins de 10 s, aucune commande sous 44 px, contrastes d'au moins 4,5:1, états distincts en simulation de daltonisme et toujours doublés d'un signe, verdict qui arrive en file et finit sur ce qui attend le joueur.
 - **CI bloquante** : types, tests, build, budget de poids, parcours e2e ; le déploiement GitHub Pages n'a lieu que si tout est vert.
 - **Perf mobile** : ~86 Ko de JS, polices latines seulement, illustrations WebP chargées à la demande, neige en CSS pure, mode « réduire les animations », installable hors ligne (PWA).
 

@@ -86,15 +86,15 @@ img {
 .btn:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
 .btn:disabled { opacity: 0.45; }
 .btn-gold {
-  background: linear-gradient(180deg, var(--gold-300), var(--gold-500) 55%, var(--gold-700));
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500) 55%, var(--gold-600));
   color: var(--night-950);
   border-color: var(--gold-300);
   box-shadow: inset 0 0 0 3px rgb(255 240 200 / 0.35), 0 6px 18px rgb(195 154 76 / 0.25);
 }
-.btn-gold:hover:not(:disabled) { background: linear-gradient(180deg, #f5e2b0, var(--gold-400) 55%, var(--gold-700)); }
+.btn-gold:hover:not(:disabled) { background: linear-gradient(180deg, #f5e2b0, var(--gold-400) 55%, var(--gold-600)); }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--ivory-200); box-shadow: none; }
 .btn-danger { border-color: var(--burgundy-500); color: #ffd7dd; background: rgb(143 38 56 / 0.25); box-shadow: none; }
-.btn-small { min-height: 36px; padding: 8px 14px 6px; font-size: 0.75rem; }
+.btn-small { min-height: 44px; padding: 10px 14px 8px; font-size: 0.75rem; }
 .btn-big { width: 100%; min-height: 58px; font-size: 1.05rem; margin-top: 18px; }
 .btn-icon {
   width: 44px;
@@ -112,8 +112,9 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 0 0 12px;
-  padding: 8px 0;
+  min-height: 44px;
+  margin: 0 0 6px;
+  padding: 8px 12px 8px 0;
   border: 0;
   background: none;
   font-family: var(--font-ui);
@@ -171,7 +172,7 @@ img {
   text-transform: uppercase;
   color: var(--gold-400);
 }
-.paper .section-title { color: var(--gold-700); }
+.paper .section-title { color: var(--gold-800); }
 
 .deco-rule {
   display: flex;

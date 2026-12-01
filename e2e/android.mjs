@@ -37,23 +37,18 @@ try {
   if (await until(page, 'retour depuis les réglages : titre', () => window.__kevalibi.route().screen === 'titre', 8000)) check(true, 'retour depuis les réglages : écran titre');
   else await diag('retour depuis les réglages');
 
-  // Première affaire au doigt : liste des affaires, briefing jusqu'à l'enquête.
+  // Première affaire au doigt : briefing, puis l'enquête.
   const c = await page.evaluate(() => {
     const a = window.__kevalibi.affaires[0];
     const room = a.rooms.find((r) => a.clues.some((k) => k.room === r));
     const lie = a.statements.find((s) => s.lie);
     return { id: a.id, pages: a.briefing.length, room, clue: a.clues.find((k) => k.room === room).id, suspect: lie.speaker, lie: lie.id };
   });
+  // Premier lancement : le gros bouton mène droit au briefing, qui tient sur un seul écran.
   await tapOn(page, '[data-testid=jouer]');
-  await until(page, 'affaires au toucher', () => window.__kevalibi.route().screen === 'affaires');
-  await tapOn(page, `[data-testid=affaire-${c.id}]`);
   await until(page, 'briefing au toucher', () => window.__kevalibi.route().screen === 'briefing');
   await shot('2-briefing');
-  for (let i = 0; i < c.pages + 4 && (await route(page)).screen === 'briefing'; i++) {
-    if (await page.evaluate(() => !!document.querySelector('.typewriter'))) await tapOn(page, '.typewriter');
-    await tapOn(page, '[data-testid=briefing-suite]');
-    await sleep(400);
-  }
+  await tapOn(page, '[data-testid=briefing-suite]');
   if (!(await until(page, "l'enquête s'ouvre", () => window.__kevalibi.route().screen === 'enquete', 10000))) throw new Error("l'enquête ne s'ouvre pas après le briefing");
 
   // Fouille d'une pièce et indice examiné au doigt ; le retour ramène au plan.

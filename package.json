@@ -1,6 +1,6 @@
 {
   "name": "kevalibi",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Kevalibi — reconstitue la nuit du crime, heure par heure.",
   "scripts": {
     "dev": "vite",

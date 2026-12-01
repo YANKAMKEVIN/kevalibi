@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { audio } from '../../audio/audio';
 import { CAST } from '../../data/hotel';
 import { startInvestigation } from '../../engine/progress';
@@ -9,16 +9,19 @@ import { navigate, updateProgress } from '../store';
 
 export function BriefingScreen({ c }: { c: CaseDef }) {
   const [step, setStep] = useState(0);
-  const [typed, setTyped] = useState(false);
+  // Tout le récit tient sur un seul écran : il se tape tout seul, un toucher l'affiche en entier.
+  const [all, setAll] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
   const last = step >= c.briefing.length - 1;
 
-  const next = () => {
+  const typed = () => {
+    if (last) setAll(true);
+    else timer.current = setTimeout(() => setStep((s) => Math.min(c.briefing.length - 1, s + 1)), 350);
+  };
+
+  const open = () => {
     audio.play('page');
-    if (!last) {
-      setStep(step + 1);
-      setTyped(false);
-      return;
-    }
     updateProgress(c, startInvestigation);
     navigate({ screen: 'enquete', caseId: c.id, tab: 'hotel' });
   };
@@ -31,34 +34,31 @@ export function BriefingScreen({ c }: { c: CaseDef }) {
         <div class="briefing-body panel paper">
           <h2 class="case-title">{c.title}</h2>
           <DecoRule />
-          <div class="briefing-text" aria-live="polite">
-            {c.briefing.slice(0, step).map((t) => (
-              <p>{t}</p>
-            ))}
-            <Typewriter key={step} text={c.briefing[step]!} onDone={() => setTyped(true)} />
+          <div class="briefing-text" aria-live="polite" onClick={() => setAll(true)}>
+            {c.briefing.map((t, i) =>
+              all || i < step ? <p>{t}</p> : i === step ? <Typewriter key={i} text={t} onDone={typed} /> : <p class="a-venir" aria-hidden="true">{t}</p>,
+            )}
           </div>
-          {last && typed && (
-            <section class="victim">
-              <div class="victim-seal">✝</div>
-              <div>
-                <strong>{c.victim.name}</strong>
-                <p>{c.victim.description}</p>
-              </div>
-            </section>
-          )}
-          {last && typed && (
-            <section class="cast-strip" aria-label="Les suspects">
-              {c.suspects.map((s) => (
-                <figure>
-                  <Portrait id={s} size="s" />
-                  <figcaption>{CAST[s]!.name.split(' ').slice(-1)[0]}</figcaption>
-                </figure>
-              ))}
-            </section>
-          )}
-          <button class="btn btn-gold" onClick={next} data-testid="briefing-suite">
-            {last ? "Ouvrir l'enquête" : 'Suite'}
-          </button>
+          <section class="victim">
+            <div class="victim-seal">✝</div>
+            <div>
+              <strong>{c.victim.name}</strong>
+              <p>{c.victim.description}</p>
+            </div>
+          </section>
+          <section class="cast-strip" aria-label="Les suspects">
+            {c.suspects.map((s) => (
+              <figure>
+                <Portrait id={s} size="s" />
+                <figcaption>{CAST[s]!.name.split(' ').slice(-1)[0]}</figcaption>
+              </figure>
+            ))}
+          </section>
+          <div class="briefing-cta">
+            <button class="btn btn-gold btn-big" onClick={open} data-testid="briefing-suite">
+              Ouvrir l'enquête
+            </button>
+          </div>
         </div>
       </article>
     </main>
