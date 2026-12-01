@@ -61,6 +61,17 @@
 .compact .map-label { font-size: 13px; }
 .map-count { font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.08em; fill: var(--gold-300); text-anchor: middle; }
 .map-seal { fill: var(--burgundy-500); stroke: var(--ivory-50); stroke-width: 1.5; }
+/* Premier geste : la pièce à fouiller reste éclairée, les autres s'effacent, une main la tapote. */
+.hotel-map.guide .map-room.open:not(.cible) { opacity: 0.5; }
+.map-room.cible rect:first-child { stroke: var(--ivory-50); stroke-width: 2.5; animation: cible 1.3s ease-in-out infinite; }
+@keyframes cible { 50% { fill: hsl(var(--hue) 45% 34%); } }
+.map-hand { pointer-events: none; }
+.hand-shape { fill: #f4e9d0; stroke: #2a1a06; stroke-width: 2.5; stroke-linejoin: round; animation: tapote 1.3s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.6)); }
+@keyframes tapote { 0%, 100% { translate: 8px 12px; } 45%, 60% { translate: 0 0; } }
+.clue-card { position: relative; }
+.clue-card.cible { border-color: var(--ivory-50); border-style: solid; box-shadow: 0 0 0 2px rgb(236 212 154 / 0.35), 0 0 26px rgb(236 212 154 / 0.25); }
+.clue-card.attenue { opacity: 0.5; }
+.clue-card .hand { position: absolute; right: 18px; top: 46%; width: 56px; height: 56px; pointer-events: none; overflow: visible; }
 .legend { margin: 12px 0 0; text-align: center; font-family: var(--font-ui); font-size: 0.75rem; color: var(--muted); }
 .legend-seal { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--burgundy-500); vertical-align: -1px; }
 .legend-corridor { display: inline-block; width: 18px; border-top: 3px dotted var(--gold-300); vertical-align: 3px; }
@@ -243,6 +254,9 @@
   background: linear-gradient(180deg, hsl(var(--hue) 40% 30%), hsl(var(--hue) 45% 18%));
   color: var(--ivory-50);
 }
+/* Une contradiction ne se lit pas qu'à la couleur : la case porte aussi un point d'exclamation. */
+.cell { position: relative; }
+.cell.bad::after { content: '!'; position: absolute; top: -7px; right: -5px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--burgundy-500); color: #fff; font-size: 0.75rem; font-weight: 700; }
 .cell.bad { outline: 2px solid var(--burgundy-500); outline-offset: 1px; animation: shake 0.4s; }
 .locked .cell { border-color: rgb(111 191 152 / 0.9); box-shadow: inset 0 0 0 1px rgb(111 191 152 / 0.4); }
 .locked .cell:disabled { opacity: 1; cursor: default; }
@@ -276,7 +290,7 @@
 .note.corrected { border-left-color: var(--burgundy-500); }
 .paper .note { background: rgb(138 106 47 / 0.08); }
 .paper .note .icon { color: var(--gold-700); }
-.paper .note em { color: var(--gold-700); }
+.paper .note em { color: var(--gold-800); }
 
 /* ——— Carnet ——— */
 .notebook .paper { max-width: 760px; margin: 0 auto; }

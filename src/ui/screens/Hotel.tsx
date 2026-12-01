@@ -1,6 +1,7 @@
 import { audio } from '../../audio/audio';
 import { ROOMS } from '../../data/hotel';
 import { availableClues, caseAdjacency } from '../../engine/casefile';
+import { guideStep } from '../../engine/guide';
 import { discover, unlockedSet, visitRoom, type CaseProgress } from '../../engine/progress';
 import type { CaseDef } from '../../engine/types';
 import { RoomArt } from '../components/Art';
@@ -8,17 +9,24 @@ import { Tip } from '../components/Common';
 import { Icon } from '../components/Icons';
 import { navigate, toast, updateProgress } from '../store';
 
+/** Main fantôme du premier geste (index pointé vers le haut). */
+export const HAND_PATH =
+  'M24 30V12a5 5 0 0110 0v14l12.6 3.2A6 6 0 0151 35.6L49 50a8 8 0 01-8 7H30.5a8 8 0 01-6.400-3.2L13.6 39.7a4.4 4.4 0 016.8-5.5L24 38z';
+
 /** Plan Art déco de l'hôtel : 3 × 3 pièces, celles de l'affaire sont ouvertes. */
 export function HotelMap({
   c,
   p,
   onPick,
   compact = false,
+  guide,
 }: {
   c: CaseDef;
   p?: CaseProgress;
   onPick?: (room: string) => void;
   compact?: boolean;
+  /** Pièce que la main désigne au tout premier geste ; les autres s'assombrissent. */
+  guide?: string | null;
 }) {
   const adj = caseAdjacency(c);
   const rooms = Object.values(ROOMS);
@@ -28,7 +36,7 @@ export function HotelMap({
   const corridors: [string, string][] = [];
   for (const a of c.rooms) for (const b of adj[a] ?? []) if (a < b) corridors.push([a, b]);
   return (
-    <svg class={`hotel-map ${compact ? 'compact' : ''}`} viewBox="0 0 372 372" role="group" aria-label="Plan de l'hôtel">
+    <svg class={`hotel-map ${compact ? 'compact' : ''} ${guide ? 'guide' : ''}`} viewBox="0 0 372 372" role="group" aria-label="Plan de l'hôtel">
       <rect x="1" y="1" width="370" height="370" rx="6" class="map-frame" />
       {c.moveRule &&
         corridors.map(([a, b]) => {
@@ -53,7 +61,7 @@ export function HotelMap({
         const y = pos(r.y);
         return (
           <g
-            class={`map-room ${open ? 'open' : 'closed'} ${murder ? 'murder' : ''}`}
+            class={`map-room ${open ? 'open' : 'closed'} ${murder ? 'murder' : ''} ${guide === r.id ? 'cible' : ''}`}
             style={{ '--hue': r.hue }}
             tabIndex={open && onPick ? 0 : -1}
             role={open && onPick ? 'button' : undefined}
@@ -81,6 +89,11 @@ export function HotelMap({
           </g>
         );
       })}
+      {guide && ROOMS[guide] && (
+        <g class="map-hand" data-testid="main-guide" transform={`translate(${pos(ROOMS[guide]!.x) + cellW / 2 - 22} ${pos(ROOMS[guide]!.y) + cellW / 2 + 14})`}>
+          <path class="hand-shape" transform="scale(0.9)" d={HAND_PATH} />
+        </g>
+      )}
     </svg>
   );
 }
@@ -88,6 +101,7 @@ export function HotelMap({
 export function HotelTab({ c, p, room }: { c: CaseDef; p: CaseProgress; room?: string }) {
   if (room) return <RoomView c={c} p={p} room={room} />;
   const totalFound = p.discovered.length;
+  const g = guideStep(c, p);
   return (
     <section class="hotel-tab">
       {c.number === 1 && totalFound < 3 && (
@@ -100,6 +114,7 @@ export function HotelTab({ c, p, room }: { c: CaseDef; p: CaseProgress; room?: s
         <HotelMap
           c={c}
           p={p}
+          guide={g?.kind === 'piece' ? g.room : null}
           onPick={(r) => {
             audio.play('page');
             updateProgress(c, (q) => visitRoom(q, r));
@@ -117,6 +132,8 @@ export function HotelTab({ c, p, room }: { c: CaseDef; p: CaseProgress; room?: s
 function RoomView({ c, p, room }: { c: CaseDef; p: CaseProgress; room: string }) {
   const r = ROOMS[room]!;
   const clues = availableClues(c, room, unlockedSet(c, p));
+  const g = guideStep(c, p, room);
+  const target = g?.kind === 'indice' ? g.clue : null;
   return (
     <section class="room-view">
       <button class="link-back" onClick={() => navigate({ screen: 'enquete', caseId: c.id, tab: 'hotel' })} data-testid="retour-plan">
@@ -148,7 +165,7 @@ function RoomView({ c, p, room }: { c: CaseDef; p: CaseProgress; room: string })
                 </article>
               ) : (
                 <button
-                  class="clue-card hidden"
+                  class={`clue-card hidden ${target === k.id ? 'cible' : target ? 'attenue' : ''}`}
                   data-testid={`examiner-${k.id}`}
                   onClick={() => {
                     audio.play('page');
@@ -163,6 +180,11 @@ function RoomView({ c, p, room }: { c: CaseDef; p: CaseProgress; room: string })
                     <h3>Quelque chose attire votre regard…</h3>
                     <p class="muted">Examiner</p>
                   </div>
+                  {target === k.id && (
+                    <svg class="hand" data-testid="main-guide" viewBox="0 0 64 64" aria-hidden="true">
+                      <path class="hand-shape" d={HAND_PATH} />
+                    </svg>
+                  )}
                 </button>
               )}
             </li>

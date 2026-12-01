@@ -1,5 +1,6 @@
 import { CASES } from '../../data/cases';
 import { CAST } from '../../data/hotel';
+import { nextReward, performanceLine, verdictTitle } from '../../engine/praise';
 import { rankFor, starsFor } from '../../engine/scoring';
 import type { CaseDef } from '../../engine/types';
 import { Art, Portrait } from '../components/Art';
@@ -11,11 +12,15 @@ export function VerdictScreen({ c }: { c: CaseDef }) {
   const p = progressOf(c);
   const score = p.score ?? 0;
   const next = CASES[CASES.indexOf(c) + 1];
+  const feat = performanceLine({ ...p, lies: p.broken.length, clues: p.discovered.length });
+  // Les blocs arrivent en file, un toutes les 300 ms ; ce qui attend le joueur vient en dernier.
+  let rank = 0;
+  const i = () => ({ '--i': rank++ });
   return (
     <main class="screen verdict-screen">
-      <TopBar title="Affaire résolue" sub={c.title} onBack={() => navigate({ screen: 'affaires' })} />
-      <article class="panel paper verdict" data-testid="verdict">
-        <div class="verdict-head">
+      <TopBar title={verdictTitle(c.number, score, p.checks)} sub={c.title} onBack={() => navigate({ screen: 'affaires' })} />
+      <article class="panel paper verdict file" data-testid="verdict">
+        <div class="verdict-head" style={i()}>
           <Portrait id={c.culprit} size="l" />
           <div>
             <span class="stamp stamp-static">Coupable</span>
@@ -23,24 +28,24 @@ export function VerdictScreen({ c }: { c: CaseDef }) {
           </div>
         </div>
         {c.confession.map((t) => (
-          <p class="confession">{t}</p>
+          <p class="confession" style={i()}>{t}</p>
         ))}
-        <DecoRule />
-        <div class="score">
+        <div class="score" style={i()}>
           <Stars n={starsFor(score)} />
           <strong data-testid="score">{score} / 100</strong>
           <span class="rank">{rankFor(score)}</span>
         </div>
-        <dl class="stats">
+        <p class="feat" data-testid="exploit" style={i()}>{feat}</p>
+        <dl class="stats" style={i()}>
           <div><dt>Contestations ratées</dt><dd>{p.wrongContests}</dd></div>
           <div><dt>Vérifications</dt><dd>{p.checks}</dd></div>
           <div><dt>Relectures</dt><dd>{p.hints}</dd></div>
           <div><dt>Fausses accusations</dt><dd>{p.wrongAccusations}</dd></div>
         </dl>
-        <DecoRule />
         {c.epilogue.map((t) => (
-          <p class="epilogue">{t}</p>
+          <p class="epilogue" style={i()}>{t}</p>
         ))}
+        <p class="reward" data-testid="suite" style={i()}>{nextReward(score, next ? next.title : null)}</p>
         <div class="row wrap">
           {next ? (
             <button class="btn btn-gold" data-testid="affaire-suivante" onClick={() => navigate({ screen: 'briefing', caseId: next.id })}>

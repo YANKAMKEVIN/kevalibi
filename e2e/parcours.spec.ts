@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CASES } from '../src/data/cases';
-import { accuseCulprit, fillBoard, interrogate, searchHotel, skipBriefing } from './helpers';
+import { accuseCulprit, fillBoard, interrogate, searchHotel, skipBriefing, startFirstCase } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   const errors: string[] = [];
@@ -17,7 +17,6 @@ test('parcours complet : les trois affaires jusqu’à l’épilogue, sans faute
   await page.goto('./');
   await expect(page.locator('.title-logo')).toBeVisible();
   await page.getByTestId('jouer').click();
-  await page.getByTestId(`affaire-${CASES[0]!.id}`).click();
 
   for (const [i, c] of CASES.entries()) {
     await skipBriefing(page, c);
@@ -34,9 +33,7 @@ test('parcours complet : les trois affaires jusqu’à l’épilogue, sans faute
 
 test('la sauvegarde survit à un rechargement en pleine enquête', async ({ page }) => {
   const c = CASES[0]!;
-  await page.goto('./');
-  await page.getByTestId('jouer').click();
-  await page.getByTestId(`affaire-${c.id}`).click();
+  await startFirstCase(page);
   await skipBriefing(page, c);
   await page.getByTestId('piece-biblio').click();
   await page.getByTestId('examiner-v-c-cendre').click();
@@ -54,9 +51,7 @@ test('la sauvegarde survit à un rechargement en pleine enquête', async ({ page
 
 test('une mauvaise preuve est sanctionnée, une fausse accusation aussi', async ({ page }) => {
   const c = CASES[0]!;
-  await page.goto('./');
-  await page.getByTestId('jouer').click();
-  await page.getByTestId(`affaire-${c.id}`).click();
+  await startFirstCase(page);
   await skipBriefing(page, c);
   await searchHotel(page, c);
   await page.getByTestId('onglet-temoins').click();

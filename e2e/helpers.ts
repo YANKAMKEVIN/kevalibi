@@ -1,12 +1,16 @@
 import { expect, type Page } from '@playwright/test';
 import type { CaseDef } from '../src/engine/types';
 
-/** Passe le briefing (texte immédiat grâce aux réglages ou au toucher). */
-export async function skipBriefing(page: Page, c: CaseDef) {
-  for (let i = 0; i < c.briefing.length; i++) {
-    await page.locator('.typewriter').click();
-    await page.getByTestId('briefing-suite').click();
-  }
+/** Premier lancement : le gros bouton du titre mène droit au briefing de la première affaire. */
+export async function startFirstCase(page: Page) {
+  await page.goto('./');
+  await page.getByTestId('jouer').click();
+  await expect(page.getByTestId('briefing-suite')).toBeVisible();
+}
+
+/** Le briefing tient sur un écran : un seul bouton ouvre l'enquête. */
+export async function skipBriefing(page: Page, _c?: CaseDef) {
+  await page.getByTestId('briefing-suite').click();
   await expect(page.getByTestId('onglet-hotel')).toBeVisible();
 }
 
