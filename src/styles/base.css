@@ -303,3 +303,7 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--gold-400
 .segmented { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
 .segmented button { min-height: 42px; border: 0; background: none; font-family: var(--font-ui); font-size: 0.8rem; color: var(--muted); }
 .segmented button.on { background: var(--gold-500); color: var(--night-950); }
+
+/* Un jeu, pas une page web : glisser le doigt ne surligne pas le texte (les champs de saisie restent sélectionnables). */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
