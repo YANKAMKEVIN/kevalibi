@@ -135,18 +135,18 @@ export function BoardTab({ c, p }: { c: CaseDef; p: CaseProgress }) {
         </div>
         <div class="board-actions">
           {solved ? (
-            <button class="btn btn-gold" data-testid="aller-accuser" onClick={() => navigate({ screen: 'accusation', caseId: c.id })}>
+            <button class="btn btn-plaque" data-testid="aller-accuser" onClick={() => navigate({ screen: 'accusation', caseId: c.id })}>
               Chronologie établie · Accuser
             </button>
           ) : (
             <>
-              <button class="btn btn-gold" disabled={!complete} data-testid="soumettre" onClick={submit}>
+              <button class="btn btn-plaque" disabled={!complete} data-testid="soumettre" onClick={submit}>
                 Soumettre la chronologie
               </button>
-              <button class="btn btn-ghost" data-testid="verifier" onClick={() => setAskHint(true)}>
+              <button class="btn btn-carton" data-testid="verifier" onClick={() => setAskHint(true)}>
                 <Icon name="loupe" size={16} /> Relire mes notes
               </button>
-              <button class="btn btn-ghost" onClick={() => (updateProgress(c, clearUnlocked), setConflicts(null))}>
+              <button class="btn btn-carton" onClick={() => (updateProgress(c, clearUnlocked), setConflicts(null))}>
                 Effacer
               </button>
             </>
@@ -208,7 +208,7 @@ export function BoardTab({ c, p }: { c: CaseDef; p: CaseProgress }) {
           <p>Je signale les cases qui contredisent vos preuves sûres (faits, indices, aveux). Les témoignages non vérifiés ne comptent pas. Cela coûte quelques points de score.</p>
           <div class="row">
             <button class="btn" onClick={() => setAskHint(false)}>Non merci</button>
-            <button class="btn btn-gold" onClick={showConflicts} data-testid="oui-aide">
+            <button class="btn btn-plaque" onClick={showConflicts} data-testid="oui-aide">
               Relire
             </button>
           </div>

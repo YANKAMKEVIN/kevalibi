@@ -55,7 +55,7 @@ export function BriefingScreen({ c }: { c: CaseDef }) {
             ))}
           </section>
           <div class="briefing-cta">
-            <button class="btn btn-gold btn-big" onClick={open} data-testid="briefing-suite">
+            <button class="btn btn-plaque btn-big" onClick={open} data-testid="briefing-suite">
               Ouvrir l'enquête
             </button>
           </div>

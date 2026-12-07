@@ -18,6 +18,7 @@ function contrast(css: string, bg: number[]): number {
 }
 const NIGHT = [17, 32, 54]; // --night-800, le fond le plus clair derrière un texte clair
 const PAPER = [243, 234, 214];
+const IVOIRE = [239, 231, 211]; // --ivoire, la page du registre de la réception
 
 async function readable(page: Page, selectors: string[], bg: number[]) {
   for (const sel of selectors) {
@@ -40,16 +41,18 @@ test('grille : accueil à un gros bouton, premier indice en moins de 10 s, main 
   await page.goto('./');
   const h = page.viewportSize()!.height;
 
-  // Accueil : un seul bouton doré, sous le pouce.
+  // Accueil : une seule clé de chambre, sous le pouce.
   const b = (await page.getByTestId('jouer').boundingBox())!;
   expect(b.width).toBeGreaterThanOrEqual(240);
   expect(b.height).toBeGreaterThanOrEqual(52);
   const centre = (b.y + b.height / 2) / h;
   expect(centre).toBeGreaterThanOrEqual(0.72);
   expect(centre).toBeLessThanOrEqual(0.79);
-  await expect(page.locator('.title-screen .btn-gold')).toHaveCount(1);
+  await expect(page.locator('.title-screen .cle-chambre')).toHaveCount(1);
+  await expect(page.locator('.title-screen .btn-plaque, .title-screen .btn-carton')).toHaveCount(0);
   expect(await tooSmall(page)).toEqual([]);
-  await readable(page, ['.title-kicker', '.title-tagline', '[data-testid=affaires]', '[data-testid=reglages]'], [7, 13, 23]);
+  await readable(page, ['.title-kicker', '.title-tagline'], [7, 13, 23]);
+  await readable(page, ['[data-testid=affaires] .registre-libelle', '[data-testid=reglages] .registre-detail', '.registre-no'], IVOIRE);
 
   // Deux écrans au plus avant de jouer : le titre, puis le récit sur une seule page.
   let screens = 1;

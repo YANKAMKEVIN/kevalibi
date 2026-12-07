@@ -16,7 +16,11 @@ export function SettingsScreen({ from }: { from: Route }) {
   return (
     <main class="screen settings-screen">
       <TopBar title="Réglages" onBack={() => navigate(from)} />
-      <div class="panel settings">
+      <div class="registre-page settings">
+        <header class="registre-page-tete" aria-hidden="true">
+          <span>Registre</span>
+          <span>Réglages</span>
+        </header>
         <label class="field">
           <span>Musique et ambiance</span>
           <input type="range" min="0" max="1" step="0.05" value={s.music} onInput={(e) => set({ music: +(e.target as HTMLInputElement).value })} />

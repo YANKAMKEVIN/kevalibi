@@ -68,7 +68,7 @@ export function AccusationScreen({ c }: { c: CaseDef }) {
             </button>
           ))}
         </div>
-        <button class="btn btn-gold btn-big" disabled={!who || !motive} onClick={submit} data-testid="accuser">
+        <button class="btn btn-plaque btn-big" disabled={!who || !motive} onClick={submit} data-testid="accuser">
           J'accuse !
         </button>
         {p.wrongAccusations > 0 && <p class="muted small">Fausses accusations : {p.wrongAccusations}. Chacune coûte cher.</p>}

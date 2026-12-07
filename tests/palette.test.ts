@@ -25,10 +25,40 @@ describe('palette : lisibilité', () => {
     }
     expect(css).not.toMatch(/--paper:\s*#fff(fff)?\b/i);
   });
-  it('le texte du bouton doré reste lisible sur tout son dégradé', () => {
+  it('le texte de la plaque de porte-clés reste lisible sur tout son laiton', () => {
     for (const bg of ['gold-300', 'gold-500', 'gold-600'] as const) {
       expect(contrast(token('night-950'), token(bg)), bg).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+describe('palette : le grand hôtel', () => {
+  it('nuit, laiton, ivoire et bordeaux de la planche', () => {
+    expect(css).toMatch(/--hotel-nuit:\s*#0e1422/i);
+    expect(css).toMatch(/--laiton:\s*#c9a24a/i);
+    expect(css).toMatch(/--ivoire:\s*#efe7d3/i);
+    expect(css).toMatch(/--bordeaux:\s*#6a1e2a/i);
+  });
+  it('registre, clé et médaillon tiennent 4,5:1', () => {
+    for (const fg of ['ink-900', 'ink-700', 'bordeaux', 'green-600'] as const) {
+      expect(contrast(token(fg), token('ivoire')), `${fg} sur l'ivoire du registre`).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast(token('hotel-nuit'), token('laiton')), 'gravure sur le laiton').toBeGreaterThanOrEqual(4.5);
+    expect(contrast(token('ivoire'), token('bordeaux')), 'numéro sur le médaillon').toBeGreaterThanOrEqual(4.5);
+  });
+  it('le titre est en Poiret One, embarquée en woff2 (latin et latin-ext) avec sa licence OFL', () => {
+    expect(css).toMatch(/--font-display:\s*'Poiret One'/);
+    const polices = readFileSync(new URL('../src/styles/polices.css', import.meta.url), 'utf8');
+    expect(polices).toContain('poiret-one-latin-400-normal.woff2');
+    expect(polices).toContain('poiret-one-latin-ext-400-normal.woff2');
+    expect(polices).not.toMatch(/\.woff['")]/);
+    expect(readFileSync(new URL('../src/assets/polices/OFL-poiret-one.txt', import.meta.url), 'utf8')).toContain('SIL Open Font License');
+  });
+  it('la clé cesse d’osciller quand on réduit les animations', () => {
+    const cle = readFileSync(new URL('../src/styles/cle.css', import.meta.url), 'utf8');
+    expect(cle).toMatch(/animation:\s*cle-oscille/);
+    expect(cle).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*{\s*\.cle-oscillante\s*{\s*animation:\s*none/);
+    expect(cle).toMatch(/\.reduce-motion \.cle-oscillante\s*{\s*animation:\s*none !important/);
   });
 });
 

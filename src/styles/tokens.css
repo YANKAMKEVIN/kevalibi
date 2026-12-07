@@ -21,6 +21,12 @@
   --burgundy-500: #b03448;
   --green-600: #2f6b55;
 
+  /* Grand hôtel Art déco : la nuit du hall, le laiton des clés, l'ivoire du registre, le cuir bordeaux de sa reliure */
+  --hotel-nuit: #0e1422;
+  --laiton: #c9a24a;
+  --ivoire: #efe7d3;
+  --bordeaux: #6a1e2a;
+
   --bg: var(--night-900);
   --text: var(--ivory-100);
   --muted: #a9b3c2;
@@ -28,8 +34,10 @@
   --paper: var(--ivory-100);
   --paper-text: var(--ink-900);
 
-  --font-display: 'Limelight', 'Didot', serif;
+  --font-display: 'Poiret One', 'Didot', serif;
   --font-serif: 'Cormorant Garamond', 'Garamond', Georgia, serif;
+  /* Poiret One est une ligne fine : un léger trait l'épaissit aux petites tailles, comme une gravure. */
+  --trait-poiret: 0.55px;
   --font-ui: 'Josefin Sans', 'Futura', 'Avenir Next', system-ui, sans-serif;
 
   --radius: 6px;

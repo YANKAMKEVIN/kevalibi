@@ -1,14 +1,16 @@
 import { render } from 'preact';
-import '@fontsource/limelight/latin-400.css';
 import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource/josefin-sans/latin-400.css';
 import '@fontsource/josefin-sans/latin-600.css';
+import './styles/polices.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/screens.css';
 import './styles/game.css';
+import './styles/cle.css';
+import './styles/registre.css';
 import { App } from './ui/App';
 import { initNatif, isNative } from './native/natif';
 import { getState } from './ui/store';
