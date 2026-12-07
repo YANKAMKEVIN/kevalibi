@@ -1,0 +1,127 @@
+/* ——— Le registre de la réception ———
+   Page ivoire réglée, marge tracée à l'encre bordeaux, reliure de cuir en tête.
+   Il porte les menus secondaires : sur l'écran titre, dans les réglages, sur la liste des affaires. */
+.registre,
+.registre-page {
+  position: relative;
+  color: var(--ink-900);
+  background:
+    linear-gradient(90deg, transparent 37px, rgb(106 30 42 / 0.55) 37px 38px, transparent 38px 41px, rgb(106 30 42 / 0.3) 41px 42px, transparent 42px),
+    linear-gradient(180deg, #f6f0e1, var(--ivoire));
+  border-top: 8px solid var(--bordeaux);
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.5), inset 0 -2px 0 rgb(14 20 34 / 0.08);
+  text-align: left;
+}
+/* Filet doré poussé dans le cuir de la reliure */
+.registre::before,
+.registre-page::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(201 162 74 / 0.8);
+}
+.registre { width: min(100%, 420px); margin: 0 auto; padding: 4px 12px 2px 6px; }
+.registre-tete,
+.registre-page-tete {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 2px 3px 42px;
+  border-bottom: 3px double rgb(106 30 42 / 0.45);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+  -webkit-text-stroke: 0.3px var(--bordeaux);
+}
+.registre-lignes { margin: 0; padding: 0; list-style: none; }
+.registre-ligne {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 2px 5px 0;
+  border: 0;
+  border-bottom: 1px solid rgb(14 20 34 / 0.16);
+  background: none;
+  text-align: left;
+  color: var(--ink-900);
+}
+.registre-lignes li:last-child .registre-ligne { border-bottom: 0; }
+.registre-ligne:hover { background: rgb(106 30 42 / 0.06); }
+.registre-ligne:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: -2px; }
+.registre-ligne:active { background: rgb(106 30 42 / 0.1); }
+.registre-no {
+  justify-self: center;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--bordeaux);
+}
+.registre-libelle {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink-900);
+}
+.registre-detail {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+}
+
+/* Page entière du registre (réglages) : lignes réglées tous les 34 px. */
+.registre-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 18px 18px 52px;
+  background:
+    linear-gradient(90deg, transparent 37px, rgb(106 30 42 / 0.55) 37px 38px, transparent 38px 41px, rgb(106 30 42 / 0.3) 41px 42px, transparent 42px),
+    repeating-linear-gradient(180deg, transparent 0 33px, rgb(14 20 34 / 0.07) 33px 34px),
+    linear-gradient(180deg, #f6f0e1, var(--ivoire));
+}
+.registre-page-tete { margin: 0 -18px 18px -52px; padding: 8px 18px 6px 52px; }
+.registre-page .field { color: var(--ink-900); }
+.registre-page input[type='range'],
+.registre-page input[type='checkbox'] { accent-color: var(--bordeaux); }
+.registre-page .segmented { border-color: rgb(14 20 34 / 0.35); }
+.registre-page .segmented button { min-height: 48px; color: var(--ink-700); }
+.registre-page .segmented button.on { background: var(--bordeaux); color: var(--ivoire); }
+.registre-page .muted { color: var(--ink-700); }
+.registre-page .btn-danger { min-height: 48px; border-color: var(--bordeaux); background: rgb(106 30 42 / 0.07); color: var(--bordeaux); }
+
+/* Les affaires : chaque carte porte sa ligne du registre sous l'illustration. */
+.case-card .case-info {
+  background:
+    linear-gradient(90deg, transparent 10px, rgb(106 30 42 / 0.45) 10px 11px, transparent 11px),
+    linear-gradient(180deg, #f6f0e1, var(--ivoire));
+  border-top: 4px solid var(--bordeaux);
+  padding-left: 24px;
+}
+.case-card .case-num { color: var(--bordeaux); }
+.case-card .case-night { color: var(--ink-700); }
+.case-card .case-info h2 { color: var(--ink-900); -webkit-text-stroke: 0.4px var(--ink-900); }
+.case-card .case-status { color: var(--bordeaux); }
+.case-card .status-résolue { color: var(--green-600); }
+.case-card .star { color: rgb(106 30 42 / 0.25); }
+.case-card .star.on { color: var(--gold-700); filter: none; }
+
+/* Carton de la réception : le bouton secondaire, en papier ivoire souligné de bordeaux. */
+.btn-carton {
+  border: 1px solid rgb(106 30 42 / 0.35);
+  border-bottom: 3px solid var(--bordeaux);
+  background: var(--ivoire);
+  color: var(--ink-900);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+}
+.btn-carton:hover:not(:disabled) { background: #f8f2e4; }

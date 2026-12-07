@@ -57,7 +57,7 @@
 .map-room:focus { outline: none; }
 .map-room:focus-visible rect:first-child { stroke: var(--ivory-50); stroke-width: 2.5; }
 .map-room.closed { opacity: 0.45; }
-.map-label { font-family: var(--font-display); font-size: 15px; fill: var(--ivory-50); text-anchor: middle; dominant-baseline: middle; }
+.map-label { font-family: var(--font-display); font-size: 16px; fill: var(--ivory-50); stroke: var(--ivory-50); stroke-width: 0.6px; text-anchor: middle; dominant-baseline: middle; }
 .compact .map-label { font-size: 13px; }
 .map-count { font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.08em; fill: var(--gold-300); text-anchor: middle; }
 .map-seal { fill: var(--burgundy-500); stroke: var(--ivory-50); stroke-width: 1.5; }
@@ -88,7 +88,7 @@
   padding: 40px 16px 12px;
   background: linear-gradient(180deg, transparent, rgb(7 13 23 / 0.92));
 }
-.room-hero-text h2 { font-family: var(--font-display); font-size: 1.6rem; color: var(--gold-300); }
+.room-hero-text h2 { font-family: var(--font-display); -webkit-text-stroke: var(--trait-poiret); font-size: 1.6rem; color: var(--gold-300); }
 .room-hero-text p { margin: 2px 0 0; font-size: 1rem; color: var(--ivory-200); }
 .room-art.art-fallback .art-caption { display: none; }
 .murder-tag { display: inline-block; margin-top: 6px !important; padding: 2px 8px 0; background: var(--burgundy-600); font-family: var(--font-ui); font-size: 0.7rem !important; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -131,7 +131,7 @@
 
 .interrogation { max-width: 760px; margin: 0 auto; }
 .suspect-head { display: flex; gap: 16px; align-items: flex-start; }
-.suspect-head h2 { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold-300); }
+.suspect-head h2 { font-family: var(--font-display); -webkit-text-stroke: var(--trait-poiret); font-size: 1.5rem; color: var(--gold-300); }
 .suspect-head .role { margin: 0; font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-400); }
 .suspect-head .bio { margin: 6px 0 0; font-size: 1rem; color: var(--ivory-200); }
 @media (max-width: 480px) {
@@ -262,7 +262,7 @@
 .locked .cell:disabled { opacity: 1; cursor: default; }
 .focus th .row-head { color: var(--gold-300); }
 .board-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.board-actions .btn-gold { flex: 1 1 220px; }
+.board-actions .btn-plaque { flex: 1 1 220px; }
 .room-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .room-token {
   min-height: 56px;

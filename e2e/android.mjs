@@ -19,9 +19,9 @@ try {
   const page = await launch(APK);
   await until(page, 'le jeu démarre', () => window.__kevalibi?.route().screen === 'titre' && !!document.querySelector('[data-testid=jouer]'), 30000);
   check(true, `appli ouverte et écran titre affiché en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-  await page.evaluate(() => Promise.all(['20px Limelight', '600 20px "Cormorant Garamond"', '20px "Josefin Sans"'].map((f) => document.fonts.load(f))).then(() => document.fonts.ready)).catch(() => {});
+  await page.evaluate(() => Promise.all(['20px "Poiret One"', '600 20px "Cormorant Garamond"', '20px "Josefin Sans"'].map((f) => document.fonts.load(f))).then(() => document.fonts.ready)).catch(() => {});
   check(
-    await page.evaluate(() => ['Limelight', 'Cormorant Garamond', 'Josefin Sans'].every((n) => [...document.fonts].some((f) => f.family.replace(/"/g, '') === n && f.status === 'loaded'))),
+    await page.evaluate(() => ['Poiret One', 'Cormorant Garamond', 'Josefin Sans'].every((n) => [...document.fonts].some((f) => f.family.replace(/"/g, '') === n && f.status === 'loaded'))),
     'polices embarquées chargées (hors ligne)',
   );
   check(await page.evaluate(() => window.Capacitor?.isNativePlatform() && document.documentElement.classList.contains('natif')), 'pont natif Capacitor actif');
@@ -96,12 +96,12 @@ try {
   await shot('5-paysage');
   await rotate(page, 0);
 
-  // Retour : affaires, puis titre (« Reprendre » proposé), puis sortie de l'appli.
+  // Retour : affaires, puis titre (« Remonter en chambre » proposé), puis sortie de l'appli.
   await back();
   if (await until(page, "retour depuis l'enquête : affaires", () => window.__kevalibi.route().screen === 'affaires', 8000)) check(true, "retour depuis l'enquête : liste des affaires");
   await back();
   await until(page, 'retour depuis les affaires : titre', () => window.__kevalibi.route().screen === 'titre', 8000);
-  check(await page.evaluate(() => !!document.querySelector('[data-testid=continuer]')), "au titre : « Reprendre » rouvre l'enquête sauvegardée");
+  check(await page.evaluate(() => !!document.querySelector('[data-testid=continuer]')), "au titre : « Remonter en chambre » rouvre l'enquête sauvegardée");
   await sleep(800);
   await back();
   await sleep(2500);

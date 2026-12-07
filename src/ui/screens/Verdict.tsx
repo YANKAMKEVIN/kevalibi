@@ -48,15 +48,15 @@ export function VerdictScreen({ c }: { c: CaseDef }) {
         <p class="reward" data-testid="suite" style={i()}>{nextReward(score, next ? next.title : null)}</p>
         <div class="row wrap">
           {next ? (
-            <button class="btn btn-gold" data-testid="affaire-suivante" onClick={() => navigate({ screen: 'briefing', caseId: next.id })}>
+            <button class="btn btn-plaque" data-testid="affaire-suivante" onClick={() => navigate({ screen: 'briefing', caseId: next.id })}>
               Nuit suivante : {next.title}
             </button>
           ) : (
-            <button class="btn btn-gold" data-testid="epilogue" onClick={() => navigate({ screen: 'fin' })}>
+            <button class="btn btn-plaque" data-testid="epilogue" onClick={() => navigate({ screen: 'fin' })}>
               Épilogue
             </button>
           )}
-          <button class="btn btn-ghost" onClick={() => (restartCase(c), navigate({ screen: 'briefing', caseId: c.id }))}>
+          <button class="btn btn-carton" onClick={() => (restartCase(c), navigate({ screen: 'briefing', caseId: c.id }))}>
             Rejouer l'affaire
           </button>
         </div>
@@ -79,7 +79,7 @@ export function EndScreen() {
         <p>Trois nuits, trois coupables. L'Étoile de Céleste a quitté la montagne, et le Grand Hôtel garde ses secrets.</p>
         <p class="score"><strong>{total} / 300</strong> <span class="rank">{rankFor(total / 3)}</span></p>
         <p class="muted small">Un jeu original de la collection Kevin Creations. Écriture, code, musique procédurale et énigmes vérifiées par solveur.</p>
-        <button class="btn btn-gold" onClick={() => navigate({ screen: 'titre' })}>Retour au titre</button>
+        <button class="btn btn-plaque" onClick={() => navigate({ screen: 'titre' })}>Retour au titre</button>
       </div>
     </main>
   );
